@@ -1,11 +1,23 @@
-
-from rest_framework import viewsets
+from rest_framework import viewsets, filters
+from rest_framework.permissions import IsAuthenticated
 from .models import Product
 from .serializers import ProductSerializer
+from django.shortcuts import render
 
 
 class ProductViewSet(viewsets.ModelViewSet):
-    # کوئری‌ستی که می‌خواهیم در API نمایش دهیم (تمام محصولات)
     queryset = Product.objects.all().order_by('name')
-    # سریالایزری که برای تبدیل داده استفاده می‌شود
     serializer_class = ProductSerializer
+
+    permission_classes = [IsAuthenticated]
+
+    filter_backends = [filters.SearchFilter]
+    search_fields = ['name', 'description']
+
+
+def home_view(request):
+    return render(request, 'catalog/home.html')
+
+
+def product_list_view(request):
+    return render(request, 'catalog/product_list.html')

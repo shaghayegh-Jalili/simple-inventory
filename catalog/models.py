@@ -9,10 +9,8 @@ class Product(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        # نام جدول در دیتابیس MySQL به صورت 'catalog_product' خواهد بود
         verbose_name = "محصول"
         verbose_name_plural = "محصولات"
 
     def __str__(self):
-        # نمایش نام محصول در پنل مدیریت
         return self.name

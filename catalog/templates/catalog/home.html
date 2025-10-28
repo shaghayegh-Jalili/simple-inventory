@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سامانه مدیریت موجودی </title>
+    <style>
+        body {
+            font-family: "B Yekan",  serif;
+            background-color: #5b859c;
+            text-align: center;
+            margin: 0;
+            padding-top: 50px;
+        }
+        .container {
+            background-color: #ffffff;
+            width: 80%;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        p.subtitle {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        .links a {
+            display: inline-block;
+            margin: 10px;
+            padding: 10px 25px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .links a:hover {
+            background-color: dimgray;
+        }
+        .footer {
+            margin-top: 40px;
+            color: #bdc3c7;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>سامانه مدیریت موجودی (Inventory API)</h1>
+        <p class="subtitle">پروژه نمایشی بک‌اند </p>
+
+        <div class="links">
+            <h2>لینک‌های مهم پروژه</h2>
+            <a href="{% url 'product-list' %}">مشاهده لیست محصولات</a>
+            <a href="{% url 'admin:index' %}">پنل مدیریت (Admin Panel)</a>
+            <a href="{% url 'api:api-root' %}">مشاهده API (DRF Root)</a>
+        </div>
+
+        <div class="footer">
+            <p>ساخته شده با Python, Django, DRF, و MySQL. </p>
+        </div>
+    </div>
+</body>
+</html>
